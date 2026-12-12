@@ -183,7 +183,7 @@ schedule.
 
 ## ADR-007: Widget data sharing
 
-The iOS widget is built with `expo-widgets` (SDK 57). Widget components run in
+The iOS widget is built with `expo-widgets` (SDK 58). Widget components run in
 the widget extension's own JS runtime and can only receive props, so the app
 computes a small JSON snapshot (`buildTodaySnapshot`: today's and overdue
 chores, then what was done today) and calls `updateSnapshot` whenever chores
@@ -191,9 +191,9 @@ change, from any phone. `expo-widgets` writes it into the app group container
 (`group.com.owaismunawar.tandem`) shared with the extension. The widget never
 opens the database or the socket.
 
-Android: `expo-widgets` is iOS-only in SDK 57, and the module resolves to a
-no-op stub on Android, so the same code path is safe there. An Android widget
-(Glance) is on the roadmap.
+Android: the module resolves to a no-op stub, so the same code path is safe
+there. SDK 58's `expo-widgets` added Android support, which this app does not
+use yet; an Android widget is on the roadmap.
 
 ## ADR-008: Reminders are per device
 
