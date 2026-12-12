@@ -3,7 +3,7 @@
 **A local-first household planner for iOS and Android.** Shared groceries, to-dos and chores work fully offline, sync in real time across everyone's phones, and merge concurrent edits without conflicts. Quick add turns _"milk, eggs and pay rent Friday, Sam does dishes daily"_ into categorised items, due dates, assignees and recurring chores.
 
 [![CI](https://github.com/OwaisMunawar/tandem/actions/workflows/ci.yml/badge.svg)](https://github.com/OwaisMunawar/tandem/actions/workflows/ci.yml)
-![Expo SDK 57](https://img.shields.io/badge/Expo%20SDK-57-000020?logo=expo)
+![Expo SDK 58](https://img.shields.io/badge/Expo%20SDK-58-000020?logo=expo)
 ![local-first](https://img.shields.io/badge/local--first-CRDT-1F7A63)
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -96,7 +96,7 @@ Things that must change together (a chore's recurrence rule, its rotation) are s
 
 | Area                 | Choice                                                                                                                                         |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| App                  | Expo SDK 57, React Native 0.86, React 19.2, Expo Router (native tabs), React Compiler, development build                                       |
+| App                  | Expo SDK 58, React Native 0.88, React 19.3, Expo Router (native tabs), React Compiler, development build                                       |
 | Local-first sync     | TinyBase 10 `MergeableStore`, expo-sqlite persister, WebSocket synchronizer with channels                                                      |
 | Server               | Node 22, TinyBase `WsServer`, file persistence per room, `ws`, esbuild bundle, Docker                                                          |
 | Quick add            | Rule-based parser with chrono-node; optional Vercel AI SDK v7 `generateText` + `Output.object`, zod 4                                          |
@@ -154,7 +154,7 @@ npm run format:check && npm run lint && npm run typecheck && npm run test:covera
 - Signed invites and per-room keys, so a leaked link can be revoked.
 - End-to-end encryption of room snapshots on the server.
 - Several households per device.
-- Android home-screen widget (Glance); `expo-widgets` is iOS-only today.
+- Android home-screen widget; `expo-widgets` supports Android from SDK 58.
 - Drag-to-reorder (moves are already conflict-free; today they use buttons and accessibility actions).
 - History and "who changed this", built on the CRDT timestamps already stored.
 
