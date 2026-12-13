@@ -1,5 +1,6 @@
 import { render, waitFor } from '@testing-library/react-native';
 import { type ReactNode } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AppProvider, useApp } from '@/composition/AppProvider';
 import { type HouseholdRuntime } from '@/composition/householdRuntime';
@@ -48,13 +49,15 @@ export async function renderWithHousehold(ui: ReactNode) {
   }
 
   const result = await render(
-    <ThemeProvider preference="light">
-      <ToastProvider>
-        <AppProvider platform={platform}>
-          <Ready>{ui}</Ready>
-        </AppProvider>
-      </ToastProvider>
-    </ThemeProvider>,
+    <GestureHandlerRootView>
+      <ThemeProvider preference="light">
+        <ToastProvider>
+          <AppProvider platform={platform}>
+            <Ready>{ui}</Ready>
+          </AppProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </GestureHandlerRootView>,
   );
   await waitFor(() => expect(runtime.current).not.toBeNull());
   if (!runtime.current) throw new Error('Household did not open');
